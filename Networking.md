@@ -39,8 +39,8 @@ iface enp4s0 inet manual
 
 auto bond0
 iface bond0 inet static
-  address                192.168.0.3
-  netmask                255.255.255.0
+  address                192.168.0.3/24
+  gateway                192.168.0.1
   bond-mode              802.3ad
   bond-miimon            100
   bond-slaves            none
