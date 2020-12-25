@@ -26,3 +26,26 @@ iface vmbr0 inet static
         bridge_stp off
         bridge_fd 0
 ```
+
+### Non-bridged
+```
+auto enp0s31f6
+iface enp0s31f6 inet manual
+  bond-master bond0
+
+auto enp4s0
+iface enp4s0 inet manual
+  bond-master bond0
+
+auto bond0
+iface bond0 inet static
+  address                192.168.0.3
+  netmask                255.255.255.0
+  bond-mode              802.3ad
+  bond-miimon            100
+  bond-slaves            none
+  bond-lacp-rate         1
+  bond-updelay           800
+  bond-downdelay         400
+  bond_xmit_hash_policy layer2+3
+```
